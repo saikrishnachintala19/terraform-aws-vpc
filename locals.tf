@@ -1,0 +1,9 @@
+locals {
+  common_name="${var.project}-${var.environment}" #reboshop-dev
+  common_tags={
+    project= var.project
+    environment= var.environment
+    Terraform="true"
+    Name=local.common_name
+  }
+}
