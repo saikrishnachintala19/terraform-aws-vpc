@@ -6,5 +6,5 @@ locals {
     Terraform="true"
     Name=local.common_name
   }
-  Az_name= slice(data.aws_availability_zones.available,0,2)
+  Az_name=slice(data.aws_availability_zones.available.names,0,2)
 }
