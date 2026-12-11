@@ -40,3 +40,27 @@ variable "database_subnet_tags" {
     type = map
     default = {}
 }
+
+variable "public_aws_route_table" {
+    type = map
+    default = {}
+}
+
+variable "private_aws_route_table" {
+    type = map
+    default = {}
+}
+variable "database_aws_route_table" {
+    type = map
+    default = {}
+}
+
+variable "eip_tags" {
+    type = map
+    default = {}
+}
+
+variable "aws_nat_gateway" {
+    type = map
+    default = {}
+}
