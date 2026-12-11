@@ -48,7 +48,7 @@ resource "aws_subnet" "database" {
 
 resource "aws_db_subnet_group" "roboshop" {
   name       = "local.common_name"
-  subnet_ids = aws_subnet.database
+  subnet_ids = aws_subnet.database[*].id
 
   tags = local.common_tags
 }
