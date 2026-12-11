@@ -5,3 +5,7 @@ resource "aws_vpc" "main" {
   tags=merge(
     var.vpc_tags,local.common_tags)
 }
+resource "aws_internet_gateway" "gw" {
+  vpc_id = aws_vpc.main.id # attched vpc to internet gateway
+  tags = merge(var.igw_tags,local.common_tags)
+}
