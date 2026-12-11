@@ -9,7 +9,7 @@ resource "aws_internet_gateway" "gw" {
   vpc_id = aws_vpc.main.id # attched vpc to internet gateway
   tags = merge(var.igw_tags,local.common_tags)
 }
-resource "aws_subnet" "main" {
+resource "aws_subnet" "public" {
   count=length(var.public_subnet_ciders)
   vpc_id     = aws_vpc.main.id
   cidr_block = var.public_subnet_ciders[count.index]
@@ -22,3 +22,26 @@ resource "aws_subnet" "main" {
   )
 }
 
+resource "aws_subnet" "private" {
+  count=length(var.private_subnet_ciders)
+  vpc_id     = aws_vpc.main.id
+  cidr_block = var.private_subnet_ciders[count.index]
+  availability_zone =local.Az_name[count.index]
+  tags = merge(var.private_subnet_tags,local.common_tags,
+  {
+    Name= "${local.common_name}-public-${split("-",local.Az_name[count.index])[2]}" #roboshop-dev-private-1a
+  }
+  )
+}
+
+resource "aws_subnet" "database" {
+  count=length(var.database_subnet_ciders)
+  vpc_id     = aws_vpc.main.id
+  cidr_block = var.database_subnet_ciders[count.index]
+  availability_zone =local.Az_name[count.index]
+  tags = merge(var.database_subnet_tags,local.common_tags,
+  {
+    Name= "${local.common_name}-database-${split("-",local.Az_name[count.index])[2]}" #roboshop-dev-private-1a
+  }
+  )
+}

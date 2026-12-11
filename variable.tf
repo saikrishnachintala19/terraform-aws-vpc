@@ -24,3 +24,19 @@ variable "public_subnet_tags" {
     type = map
     default = {}
 }
+variable "private_subnet_ciders" {
+    type = list
+    default = ["10.0.2.0/24","10.0.12.0/24"]
+}
+variable "private_subnet_tags" {
+    type = map
+    default = {}
+}
+variable "database_subnet_ciders" {
+    type = list
+    default = ["10.0.3.0/24","10.0.13.0/24"]
+}
+variable "database_subnet_tags" {
+    type = map
+    default = {}
+}
