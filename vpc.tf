@@ -68,7 +68,7 @@ resource "aws_route_table" "private" {
   vpc_id = aws_vpc.main.id
 
   tags = merge(
-    var.public_aws_route_table,
+    var.private_aws_route_table,
     local.common_tags, {
      Name= "${local.common_name}-private" #roboshop-dev-private
     }
@@ -80,7 +80,7 @@ resource "aws_route_table" "database" {
   vpc_id = aws_vpc.main.id
 
   tags = merge(
-    var.public_aws_route_table,
+    var.database_aws_route_table,
     local.common_tags, {
      Name= "${local.common_name}-database" #roboshop-dev-database
     }
