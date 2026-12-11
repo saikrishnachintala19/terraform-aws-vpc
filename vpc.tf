@@ -47,7 +47,7 @@ resource "aws_subnet" "database" {
 }
 
 resource "aws_db_subnet_group" "roboshop" {
-  name       = "local.common_name"
+  name       = local.common_name
   subnet_ids = aws_subnet.database[*].id
 
   tags = local.common_tags
@@ -137,13 +137,13 @@ resource "aws_route" "public_internet_access" {
 }
 
 resource "aws_route" "private_internet_access" {
-  route_table_id         = aws_route_table.public.id
+  route_table_id         = aws_route_table.private.id
   destination_cidr_block = "0.0.0.0/0"
   gateway_id             = aws_nat_gateway.main.id
 }
 
 resource "aws_route" "database_internet_access" {
-  route_table_id         = aws_route_table.public.id
+  route_table_id         = aws_route_table.database.id
   destination_cidr_block = "0.0.0.0/0"
   gateway_id             = aws_nat_gateway.main.id
 }
