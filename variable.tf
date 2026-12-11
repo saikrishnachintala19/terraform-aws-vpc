@@ -20,3 +20,7 @@ variable "public_subnet_ciders" {
     type = list
     default = ["10.0.1.0/24","10.0.11.0/24"]
 }
+variable "public_subnet_tags" {
+    type = map
+    default = {}
+}
