@@ -29,7 +29,7 @@ resource "aws_subnet" "private" {
   availability_zone =local.Az_name[count.index]
   tags = merge(var.private_subnet_tags,local.common_tags,
   {
-    Name= "${local.common_name}-public-${split("-",local.Az_name[count.index])[2]}" #roboshop-dev-private-1a
+    Name= "${local.common_name}-private-${split("-",local.Az_name[count.index])[2]}" #roboshop-dev-private-1a
   }
   )
 }
