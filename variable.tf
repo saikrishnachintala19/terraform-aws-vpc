@@ -64,3 +64,6 @@ variable "aws_nat_gateway" {
     type = map
     default = {}
 }
+variable "is_peering_required" {
+    type = false
+}
