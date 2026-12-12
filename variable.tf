@@ -65,5 +65,5 @@ variable "aws_nat_gateway" {
     default = {}
 }
 variable "is_peering_required" {
-    type = false
+    default = false
 }
